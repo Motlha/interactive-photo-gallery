@@ -1,0 +1,129 @@
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	padding: 24px 16px 40px;
+	font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	line-height: 1.5;
+	background-color: #f4f1ea;
+	color: #1d1d1f;
+}
+
+header,
+main,
+footer {
+	max-width: 960px;
+	margin: 0 auto;
+}
+
+h1 {
+	margin: 0 0 8px;
+	font-size: 2rem;
+}
+
+h2 {
+	margin: 32px 0 16px;
+	font-size: 1.4rem;
+}
+
+header p {
+	margin: 0 0 24px;
+	max-width: 65ch;
+}
+
+/* Large display that shows the selected photo */
+#image {
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	width: 100%;
+	max-width: 720px;
+	aspect-ratio: 4 / 3;
+	margin: 0 auto;
+	padding: 20px;
+	border: 5px solid #1d1d1f;
+	border-radius: 8px;
+	background-color: #24384a;
+	background-image: none;
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center;
+	color: #ffffff;
+	font-size: 1.15rem;
+	font-weight: 600;
+	text-align: center;
+	text-shadow: 0 1px 3px #000000;
+}
+
+/* Grid of preview photos */
+.gallery {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20px;
+}
+
+figure {
+	margin: 0;
+}
+
+.preview {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 6px solid #1d1d1f;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.preview:hover,
+.preview:focus {
+	border-color: #b3261e;
+	transform: scale(1.03);
+}
+
+/* Clear keyboard focus indicator */
+.preview:focus {
+	outline: 4px solid #0b57d0;
+	outline-offset: 4px;
+}
+
+figcaption {
+	margin-top: 8px;
+	font-weight: 600;
+	text-align: center;
+}
+
+footer {
+	margin-top: 40px;
+	font-size: 0.9rem;
+}
+
+a {
+	color: #0b4fb3;
+}
+
+@media (max-width: 700px) {
+	.gallery {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 420px) {
+	.gallery {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.preview {
+		transition: none;
+	}
+
+	.preview:hover,
+	.preview:focus {
+		transform: none;
+	}
+}
